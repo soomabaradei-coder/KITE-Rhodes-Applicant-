@@ -136,8 +136,8 @@ input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;bor
       <h2>Step 1: Rhodes Eligibility Check</h2>
       <p class="hint" style="margin:0 0 12px">All five conditions below are required by the Rhodes Scholarship for Saudi Arabia. Confirm each one that applies to you; the application opens only when you meet them all.</p>
       <div class="field" style="max-width:360px"><label class="req" for="fNid">Saudi National ID</label>
-        <span class="hint">10 digits. Saudi national IDs start with 1; citizenship is a Rhodes requirement.</span>
-        <input id="fNid" inputmode="numeric" maxlength="10" placeholder="1XXXXXXXXX">
+        <span class="hint">Your 10-digit National ID. Saudi citizenship is a Rhodes requirement.</span>
+        <input id="fNid" inputmode="numeric" maxlength="10" placeholder="XXXXXXXXXX">
       </div>
       <div class="checks" id="eligBox"></div>
       <div class="notice err" id="eligErr" hidden style="margin-top:14px">You have not confirmed all five conditions. If one of them truly does not apply to you, you are not eligible for this Rhodes cycle. You can still prepare for a future cycle: review the conditions, or ask the KITE Assistant for guidance.</div>
@@ -506,7 +506,7 @@ function checkElig(){
   const nid=document.getElementById("fNid").value.trim();
   if(!/^[0-9]{10}$/.test(nid)){err.textContent="Enter your 10-digit National ID.";err.hidden=false;document.getElementById("fNid").focus();return;}
   if(nid[0]==="2"){err.textContent="The Rhodes Scholarship for Saudi Arabia is open to Saudi citizens only. An ID starting with 2 is a residency ID, so you are not eligible for this cycle. You are still welcome to ask the KITE Assistant about other opportunities.";err.hidden=false;return;}
-  if(nid[0]!=="1"){err.textContent="This does not look like a valid Saudi National ID (it should start with 1).";err.hidden=false;document.getElementById("fNid").focus();return;}
+  if(nid[0]!=="1"){err.textContent="This does not look like a valid Saudi National ID.";err.hidden=false;document.getElementById("fNid").focus();return;}
   const ok=ELIG.every((t,i)=>document.getElementById("elig_"+i).checked);
   if(!ok){err.textContent="You have not confirmed all the conditions. If one of them truly does not apply to you, you are not eligible for this Rhodes cycle. You can still prepare for a future cycle: review the conditions, or ask the KITE Assistant for guidance.";err.hidden=false;return;}
   err.hidden=true;

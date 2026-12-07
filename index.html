@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rhodes Candidate Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Design plan: single calm academic column, deep emerald and antique gold on ivory, Cormorant display with Plex body */
+:root{
+  --bg:#f6f3ea; --panel:#fffefa; --ink:#20312b; --muted:#64716a;
+  --brand:#113f31; --brand2:#1b5a44; --gold:#9c7c33; --line:#e4decb;
+  --ok:#2e7d4f; --warn:#a4660a; --bad:#a33b2e;
+  --fd:'Cormorant Garamond',Georgia,serif; --fb:'IBM Plex Sans',system-ui,sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:15.5px;line-height:1.65}
+h1,h2,h3{font-family:var(--fd);text-wrap:balance;color:var(--brand);margin:0 0 .4em}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:940px;margin:0 auto;padding:28px 18px 80px}
+header.hero{text-align:center;padding:34px 16px 22px;border-bottom:3px double var(--gold);margin-bottom:26px}
+.hero .uni{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;margin-bottom:8px}
+.hero h1{font-size:2.5rem;line-height:1.15}
+.hero .sub{color:var(--gold);font-weight:500;font-size:1rem}
+.hero .seal{display:inline-block;border:1.5px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 20px;font-family:var(--fd);font-size:1.05rem;margin-bottom:12px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:0 0 24px}
+.tabs button{font-family:var(--fb);font-size:.95rem;padding:9px 22px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:#fdfbf3;font-weight:600}
+.tabs button:hover{border-color:var(--gold)}
+</style>
+<div class="wrap">
+  <header class="hero">
+    <div class="uni">King Abdulaziz University</div>
+    <div class="seal">Rhodes Scholarship Preparation Initiative</div>
+    <h1>Candidate Registration</h1>
+    <div class="sub">Nomination and evaluation under the Initiative's official framework</div>
+  </header>
+
+  <style>
+  .intro{background:linear-gradient(135deg,#11402f,#1b5a44);color:#f3eedd;border-radius:16px;padding:26px 30px;margin-bottom:26px;border:1px solid var(--gold)}
+  .intro h2{color:#e9d9a8;font-size:1.8rem;margin-bottom:8px}
+  .intro p{margin:0 0 10px;font-size:.98rem;line-height:1.75}
+  .intro p:last-child{margin-bottom:0}
+  .intro .gold{color:#e9d9a8;font-weight:600}
+  </style>
+  <section class="intro" aria-label="Introduction">
+    <h2>Welcome to Stage Two</h2>
+    <p>You have taken part in the opportunities the university offered you. This is Stage Two: the moment to show us, with evidence, what you did with them: the depth of your <span class="gold">academic excellence</span>, the reach of your <span class="gold">energy and talents</span>, the sincerity of your <span class="gold">service</span>, and the mark your <span class="gold">leadership</span> leaves on the world around you.</p>
+    <p>Candidates who distinguish themselves across the four axes, and in the <span class="gold">English language</span>, qualify to join the Rhodes Scholarship Preparation Program at King Abdulaziz University, led by the KITE Initiative (KAU Impact and Talent for Excellence) in cooperation with the Center for University Education Development.</p>
+    <p>Oxford awards two Rhodes Scholarships to Saudi Arabia each year. The road to them begins on this page. Show us your excellence.</p>
+  </section>
+
+  <section style="background:var(--panel);border:1px solid var(--gold);border-radius:14px;padding:18px 22px;margin-bottom:26px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+    <div>
+      <h2 style="font-size:1.3rem;margin:0 0 4px">Questions before you apply?</h2>
+      <p style="margin:0;color:var(--muted);font-size:.9rem">Ask the KITE Assistant about the program, the requirements, or how to fill this form.</p>
+    </div>
+    <a href="https://soomabaradei-coder.github.io/Smart_Kite/assistant.html" target="_blank" rel="noopener" class="btn" style="text-decoration:none;display:inline-block">Open the KITE Assistant</a>
+  </section>
+
+<style>
+.axes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:28px}
+.axis-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:3px solid var(--gold)}
+.axis-card b{display:block;color:var(--brand);font-size:.95rem;margin-bottom:2px}
+.axis-card .pts{font-family:var(--fd);font-size:1.6rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.axis-card p{margin:4px 0 0;color:var(--muted);font-size:.8rem;line-height:1.55}
+</style>
+  <section class="axes" aria-label="Evaluation axes">
+    <div class="axis-card"><b>Academic Excellence</b><span class="pts">30</span><p>GPA, publications, academic awards, research projects</p></div>
+    <div class="axis-card"><b>Energy &amp; Talents</b><span class="pts">25</span><p>Club leadership, skills, non-academic competitions</p></div>
+    <div class="axis-card"><b>Service &amp; Moral Character</b><span class="pts">20</span><p>Volunteering, community initiatives, long-term commitment</p></div>
+    <div class="axis-card"><b>Leadership &amp; Impact</b><span class="pts">25</span><p>Leadership initiatives, responsibilities, measurable and sustained impact</p></div>
+  </section>
+
+<style>
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:20px}
+.card h2{font-size:1.5rem;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px}
+.card h2 .pts-tag{font-family:var(--fb);font-size:.74rem;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 10px;vertical-align:4px;margin-left:8px;font-weight:600}
+.card h3.listhead{font-family:var(--fb);font-size:.95rem;color:var(--brand);margin:18px 0 4px}
+.card h3.listhead:first-of-type{margin-top:0}
+.listhint{color:var(--muted);font-size:.78rem;margin:0 0 8px}
+.listhint em{color:#8a7430;font-style:italic}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-weight:600;font-size:.88rem}
+input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+.req::after{content:" *";color:var(--bad)}
+.entries{display:flex;flex-direction:column;gap:8px}
+.entry{display:grid;grid-template-columns:repeat(var(--cols,4),1fr) 34px;gap:8px;align-items:start;background:#fcfaf2;border:1px solid var(--line);border-radius:10px;padding:10px}
+@media(max-width:700px){.entry{grid-template-columns:1fr 1fr 34px}.entry .w2{grid-column:span 2}}
+@media(max-width:460px){.entry{grid-template-columns:1fr 34px}.entry .w2{grid-column:span 1}}
+.entry .w2{grid-column:span 2}
+.entry .rm{grid-column:-2;width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--bad);font-size:1.05rem;cursor:pointer;line-height:1}
+.entry .rm:hover{border-color:var(--bad)}
+.addbtn{margin-top:8px;font-family:var(--fb);font-size:.84rem;font-weight:600;padding:7px 16px;border-radius:8px;border:1px dashed var(--brand);background:transparent;color:var(--brand);cursor:pointer}
+.addbtn:hover{background:#eef3ee}
+.empty{color:var(--muted);font-size:.82rem;font-style:italic;padding:4px 2px}
+.checks{display:flex;flex-direction:column;gap:9px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;cursor:pointer}
+.checks input{width:auto;margin-top:3px;accent-color:var(--brand)}
+.notice{border-radius:10px;padding:12px 16px;font-size:.9rem;margin-bottom:16px;border:1px solid var(--line);background:#fbf8ef}
+.notice.err{border-color:var(--bad);color:var(--bad);background:#fbf0ee}
+.notice.ok{border-color:var(--ok);color:var(--ok);background:#eef7f1}
+.btn{font-family:var(--fb);font-size:1rem;font-weight:600;padding:11px 30px;border-radius:10px;border:none;background:var(--brand);color:#fdfbf3;cursor:pointer}
+.btn:hover{background:var(--brand2)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--brand);color:var(--brand)}
+.btn.small{font-size:.83rem;padding:6px 14px}
+.radios{display:flex;flex-direction:column;gap:6px;font-size:.88rem;padding-top:2px}
+.radios label{display:flex;gap:8px;align-items:center;font-weight:400;cursor:pointer}
+.radios input{width:auto;accent-color:var(--brand)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;margin:14px 0}
+.consent input{width:auto;margin-top:4px;accent-color:var(--brand)}
+.hint{color:var(--muted);font-size:.8rem}
+.compchk{display:flex;gap:10px;align-items:flex-start;font-size:.93rem;font-weight:600;color:var(--brand);margin:16px 0 4px;cursor:pointer}
+.compchk input{width:auto;margin-top:3px;accent-color:var(--brand)}
+.comp{border-inline-start:3px solid var(--line);padding-inline-start:14px;margin:4px 0 6px}
+.entry input[type="url"]{border-color:#d8cfae;background:#fffdf3}
+</style>
+
+  <!-- Student view -->
+  <section id="viewForm">
+    <div class="notice">Evidence is provided as public links only; there are no document uploads. Before submitting, open every link in a private browser window to make sure it is viewable without signing in. The committee can only credit what it can open.</div>
+
+    <form id="appForm" novalidate>
+      <div class="card">
+        <h2>Basic Information</h2>
+        <div class="grid2">
+          <div class="field"><label class="req" for="fName">Full name</label><span class="hint">Your four-part name as written in official records.</span><input id="fName" maxlength="120" autocomplete="name" placeholder="e.g. Sara Ahmed Mohammed Alghamdi"></div>
+          <div class="field"><label class="req" for="fUniId">University ID</label><span class="hint">Your KAU student number.</span><input id="fUniId" maxlength="20" inputmode="numeric" placeholder="e.g. 2210456"></div>
+          <div class="field"><label class="req" for="fCollege">College / Faculty</label>
+            <select id="fCollege" onchange="collegeOther()">
+              <option value="">Select your college</option>
+              <option>Faculty of Applied Medical Sciences</option>
+              <option>Faculty of Architecture and Planning</option>
+              <option>Faculty of Arts and Humanities</option>
+              <option>Faculty of Communication and Media</option>
+              <option>Faculty of Computing and Information Technology</option>
+              <option>Faculty of Dentistry</option>
+              <option>Faculty of Earth Sciences</option>
+              <option>Faculty of Economics and Administration</option>
+              <option>Faculty of Engineering</option>
+              <option>Faculty of Environmental Sciences</option>
+              <option>Faculty of Human Sciences and Design</option>
+              <option>Faculty of Law</option>
+              <option>Faculty of Marine Sciences</option>
+              <option>Faculty of Maritime Studies</option>
+              <option>Faculty of Medicine</option>
+              <option>Faculty of Nursing</option>
+              <option>Faculty of Pharmacy</option>
+              <option>Faculty of Science</option>
+              <option>Faculty of Tourism</option>
+              <option value="Other">Other</option>
+            </select>
+            <input id="fCollegeOther" maxlength="100" placeholder="Type your college name" hidden style="margin-top:6px">
+          </div>
+          <div class="field"><label class="req" for="fMajor">Major</label><input id="fMajor" maxlength="100" placeholder="e.g. Computer Science"></div>
+          <div class="field"><label class="req" for="fLevel">Year of study</label><input id="fLevel" maxlength="40" placeholder="e.g. 3rd year"></div>
+          <div class="field"><label class="req">Graduation stage</label>
+            <div class="radios">
+              <label><input type="radio" name="gradStage" value="I am in my graduation year"> I am in my graduation year</label>
+              <label><input type="radio" name="gradStage" value="I am in the year before graduation"> I am in the year before graduation</label>
+              <label><input type="radio" name="gradStage" value="Earlier than that"> Earlier than that</label>
+            </div>
+          </div>
+          <div class="field"><label class="req" for="fGradYear">Expected graduation year</label>
+            <select id="fGradYear">
+              <option value="">Select the year</option>
+              <option>2026</option><option>2027</option><option>2028</option>
+              <option>2029</option><option>2030</option><option>2031</option>
+            </select>
+          </div>
+          <div class="field"><label class="req" for="fEmail">University email</label><span class="hint">Your official KAU student email. Required; applications from other domains are not accepted.</span><input id="fEmail" type="email" maxlength="120" autocomplete="email" placeholder="e.g. s2210456@stu.kau.edu.sa"></div>
+          <div class="field"><label for="fEmail2">Personal email (backup)</label><span class="hint">Optional second email in case the university inbox is missed.</span><input id="fEmail2" type="email" maxlength="120" placeholder="e.g. name@gmail.com"></div>
+          <div class="field"><label class="req" for="fPhone">Mobile number</label><input id="fPhone" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="e.g. 0501234567"></div>
+          <div class="field"><label class="req" for="fGpa">Cumulative GPA</label>
+            <div style="display:flex;gap:8px">
+              <input id="fGpa" inputmode="decimal" maxlength="5" placeholder="4.75" style="flex:1">
+              <select id="fGpaScale" aria-label="GPA scale" style="width:110px"><option value="5">out of 5</option><option value="4">out of 4</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>English Requirements</h2>
+        <p class="hint" style="margin:0 0 10px">The program is delivered entirely in English. Oxford requires the scores below, and scores are valid for two years only. Official requirements:</p>
+        <p style="margin:0 0 12px"><a href="https://www.ox.ac.uk/admissions/graduate/application-guide/qualifications-experience-languages-funding/english-language-proficiency#content-tab--3" target="_blank" rel="noopener" style="color:var(--gold);font-weight:600">Oxford English language requirements</a></p>
+        <div style="overflow-x:auto;margin-bottom:14px">
+          <table style="border-collapse:collapse;width:100%;font-size:.85rem;min-width:420px">
+            <thead><tr>
+              <th style="text-align:left;padding:7px 12px;background:#f3eedd;color:var(--brand);border-bottom:1px solid var(--line)">Test</th>
+              <th style="text-align:left;padding:7px 12px;background:#f3eedd;color:var(--brand);border-bottom:1px solid var(--line)">Minimum overall score</th>
+              <th style="text-align:left;padding:7px 12px;background:#f3eedd;color:var(--brand);border-bottom:1px solid var(--line)">Minimum per component</th>
+            </tr></thead>
+            <tbody>
+              <tr><td style="padding:7px 12px;border-bottom:1px solid var(--line)">IELTS Academic</td><td style="padding:7px 12px;border-bottom:1px solid var(--line)">7.0</td><td style="padding:7px 12px;border-bottom:1px solid var(--line)">6.5</td></tr>
+              <tr><td style="padding:7px 12px">TOEFL iBT</td><td style="padding:7px 12px">100</td><td style="padding:7px 12px">Listening 22, Reading 24, Speaking 25, Writing 24</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid2">
+          <div class="field"><label class="req" for="fEngTest">English proficiency test</label>
+            <select id="fEngTest">
+              <option value="">Select</option>
+              <option>IELTS</option>
+              <option>TOEFL</option>
+              <option value="Not taken yet">Not taken yet</option>
+            </select>
+          </div>
+          <div class="field"><label for="fEngScore">Overall score</label>
+            <span class="hint">Required if you have taken the test.</span>
+            <input id="fEngScore" maxlength="20" placeholder="e.g. 7.0 or 102">
+          </div>
+          <div class="field" style="grid-column:1/-1"><label for="fEngLink">Certificate link</label>
+            <span class="hint">A public https link to your score report or certificate. Required if you have taken the test.</span>
+            <input id="fEngLink" type="url" maxlength="400" placeholder="https://...">
+          </div>
+        </div>
+        <label class="consent" style="margin:6px 0 0"><input type="checkbox" id="fEngValid">
+          <span>I confirm that my score is still valid (taken within the last two years).</span></label>
+      </div>
+
+      <div class="card">
+        <h2>Key Requirements Checklist</h2>
+        <p class="hint" style="margin:0 0 12px">Tick everything that applies to you today. This checklist reflects the official Rhodes eligibility for Saudi Arabia and the Initiative's expectations. You may still register with unticked items, and the committee will see your status.</p>
+        <div class="checks" id="checksBox"></div>
+      </div>
+
+      <div class="card">
+        <h2>Axis 1: Academic Excellence<span class="pts-tag">30 pts</span></h2>
+        <p class="hint" style="margin:0 0 6px">Tick what you have. Every ticked item needs at least one entry with a public evidence link.</p>
+        <label class="compchk"><input type="checkbox" id="has-pubs" onchange="toggleComp('pubs')"><span>Publications and research papers</span></label>
+        <div class="comp" id="comp-pubs" hidden>
+          <p class="listhint">One entry per paper. Evidence link: DOI, journal or conference page, or Google Scholar.<br><em>Example: Deep learning for Arabic text | IEEE Access | 2025 | First author | https://doi.org/10.1109/...</em></p>
+          <div class="entries" id="list-pubs"></div><button type="button" class="addbtn" onclick="addRow('pubs')">+ Add publication</button>
+        </div>
+        <label class="compchk"><input type="checkbox" id="has-awards" onchange="toggleComp('awards')"><span>Academic awards and honors</span></label>
+        <div class="comp" id="comp-awards" hidden>
+          <p class="listhint">One entry per award. Evidence link: certificate or official announcement.<br><em>Example: Dean's List Award | KAU | 2025 | University | https://... (public certificate)</em></p>
+          <div class="entries" id="list-awards"></div><button type="button" class="addbtn" onclick="addRow('awards')">+ Add award</button>
+        </div>
+        <label class="compchk"><input type="checkbox" id="has-research" onchange="toggleComp('research')"><span>Research projects</span></label>
+        <div class="comp" id="comp-research" hidden>
+          <p class="listhint">One entry per project. Evidence link: official project page, certificate, or supervisor confirmation.<br><em>Example: Smart irrigation study | Dr. A. Alharbi, FCIT | 6 months | Built the data pipeline | https://...</em></p>
+          <div class="entries" id="list-research"></div><button type="button" class="addbtn" onclick="addRow('research')">+ Add project</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Axis 2: Energy &amp; Talents<span class="pts-tag">25 pts</span></h2>
+        <p class="hint" style="margin:0 0 6px">Tick what you have. Every ticked item needs at least one entry with a public evidence link.</p>
+        <label class="compchk"><input type="checkbox" id="has-clubs" onchange="toggleComp('clubs')"><span>Leadership in student clubs and organizations</span></label>
+        <div class="comp" id="comp-clubs" hidden>
+          <p class="listhint">Evidence link: appointment letter or a club page naming you.<br><em>Example: Google DSC KAU | Vice leader | 2024 to 2025 | Organized 12 workshops for 400 students | https://...</em></p>
+          <div class="entries" id="list-clubs"></div><button type="button" class="addbtn" onclick="addRow('clubs')">+ Add role</button>
+        </div>
+        <label class="compchk"><input type="checkbox" id="has-skills" onchange="toggleComp('skills')"><span>Additional skills (languages, technology, arts, sports)</span></label>
+        <div class="comp" id="comp-skills" hidden>
+          <p class="listhint">Evidence link: certificate or documented level (e.g. IELTS report, federation page).<br><em>Example: English | Language | IELTS 7.5 | https://... (score report)</em></p>
+          <div class="entries" id="list-skills"></div><button type="button" class="addbtn" onclick="addRow('skills')">+ Add skill</button>
+        </div>
+        <label class="compchk"><input type="checkbox" id="has-comps" onchange="toggleComp('comps')"><span>Non-academic competitions and recognitions</span></label>
+        <div class="comp" id="comp-comps" hidden>
+          <p class="listhint">Evidence link: result page or certificate.<br><em>Example: National Hackathon | SDAIA | 2025 | 2nd place | https://...</em></p>
+          <div class="entries" id="list-comps"></div><button type="button" class="addbtn" onclick="addRow('comps')">+ Add competition</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Axis 3: Service &amp; Moral Character<span class="pts-tag">20 pts</span></h2>
+        <div class="grid2">
+          <div class="field"><label for="fHours">Total documented volunteer hours</label><input id="fHours" inputmode="numeric" maxlength="6" placeholder="e.g. 120"></div>
+        </div>
+        <label class="compchk"><input type="checkbox" id="has-volunteer" onchange="toggleComp('volunteer')"><span>Volunteer work</span></label>
+        <div class="comp" id="comp-volunteer" hidden>
+          <p class="listhint">Evidence link: volunteering certificate or the record on the national volunteering platform.<br><em>Example: Saudi Red Crescent | First-aid volunteer | 80 | 2024 to 2026 | https://...</em></p>
+          <div class="entries" id="list-volunteer"></div><button type="button" class="addbtn" onclick="addRow('volunteer')">+ Add volunteer work</button>
+        </div>
+        <label class="compchk"><input type="checkbox" id="has-initiatives" onchange="toggleComp('initiatives')"><span>Community and humanitarian initiatives</span></label>
+        <div class="comp" id="comp-initiatives" hidden>
+          <p class="listhint">Evidence link: a page or post showing the initiative and your role.<br><em>Example: Neighborhood literacy drive | Founder | 60 children | Reading level improved in one term | https://...</em></p>
+          <div class="entries" id="list-initiatives"></div><button type="button" class="addbtn" onclick="addRow('initiatives')">+ Add initiative</button>
+        </div>
+        <label class="compchk"><input type="checkbox" id="has-longterm" onchange="toggleComp('longterm')"><span>Long-term engagement with organizations</span></label>
+        <div class="comp" id="comp-longterm" hidden>
+          <p class="listhint">Evidence link: membership record or a letter confirming the engagement.<br><em>Example: Hayat Charity | 3 years | Ongoing | https://...</em></p>
+          <div class="entries" id="list-longterm"></div><button type="button" class="addbtn" onclick="addRow('longterm')">+ Add engagement</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Axis 4: Leadership &amp; Impact<span class="pts-tag">25 pts</span></h2>
+        <p class="hint" style="margin:0 0 6px">Tick what you have. Every ticked item needs at least one entry with a public evidence link.</p>
+        <label class="compchk"><input type="checkbox" id="has-leadprojects" onchange="toggleComp('leadprojects')"><span>Leadership initiatives and projects</span></label>
+        <div class="comp" id="comp-leadprojects" hidden>
+          <p class="listhint">Evidence link: project page, coverage, or an official letter.<br><em>Example: Campus recycling program | Founder and lead | 15 | 2 tons recycled in one semester | https://...</em></p>
+          <div class="entries" id="list-leadprojects"></div><button type="button" class="addbtn" onclick="addRow('leadprojects')">+ Add project</button>
+        </div>
+        <label class="compchk"><input type="checkbox" id="has-roles" onchange="toggleComp('roles')"><span>Roles of responsibility</span></label>
+        <div class="comp" id="comp-roles" hidden>
+          <p class="listhint">Evidence link: appointment decision or an official mention of your role.<br><em>Example: Student council member | FCIT | 1 year | https://...</em></p>
+          <div class="entries" id="list-roles"></div><button type="button" class="addbtn" onclick="addRow('roles')">+ Add role</button>
+        </div>
+        <label class="compchk"><input type="checkbox" id="has-impact" onchange="toggleComp('impact')"><span>Measurable impact</span></label>
+        <div class="comp" id="comp-impact" hidden>
+          <p class="listhint">One entry per outcome, with numbers. Evidence link: report, news item, or dashboard showing the result.<br><em>Example: Tutoring platform I led | 500 students, 92% satisfaction | Still running | https://...</em></p>
+          <div class="entries" id="list-impact"></div><button type="button" class="addbtn" onclick="addRow('impact')">+ Add impact</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <label class="consent"><input type="checkbox" id="fConsent">
+          <span>I confirm that all information provided is accurate and verifiable, I accept responsibility for any inaccuracy, and I agree to the review of this application by the Initiative's committee.</span></label>
+        <label class="consent"><input type="checkbox" id="fConsent2">
+          <span>I confirm that every evidence link opens without sign-in (I tested each one in a private browser window), and I understand that items the committee cannot open will not be credited.</span></label>
+        <div class="notice err" id="formErr" hidden></div>
+        <button type="submit" class="btn" id="submitBtn">Submit application</button>
+      </div>
+    </form>
+
+    <div class="card" id="doneCard" hidden>
+      <h2>Application received</h2>
+      <p>Thank you. Your application has reached the Rhodes Scholarship Preparation Initiative committee and will be reviewed.</p>
+      <p>Your reference number:</p>
+      <p style="font-family:var(--fd);font-size:1.8rem;color:var(--gold);font-variant-numeric:tabular-nums" id="refCode"></p>
+      <p class="hint">Keep this number for follow-up. You will be contacted through your university email.</p>
+      <button class="btn ghost" onclick="backToForm()">Edit application</button>
+    </div>
+  </section>
+
+<style>
+#viewPanel{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-align:center}
+.stat b{display:block;font-family:var(--fd);font-size:1.9rem;color:var(--brand);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.78rem}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.progress{color:var(--muted);font-size:.85rem}
+.tblwrap{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:.85rem;min-width:820px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+th{background:#f3eedd;color:var(--brand);font-weight:700;white-space:nowrap}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#faf7ec}
+tbody tr.sel{background:#f1ecdb}
+.pill{display:inline-block;border-radius:999px;padding:1px 11px;font-size:.73rem;font-weight:600;white-space:nowrap}
+.pill.p{background:#f6ead3;color:var(--warn)}
+.pill.e{background:#e4f1e8;color:var(--ok)}
+.pill.s{background:#f8e7e3;color:var(--bad)}
+.total{font-family:var(--fd);font-size:1.05rem;font-weight:700;color:var(--brand)}
+.detail{margin-top:18px}
+.detail h3{font-size:1.35rem}
+.axisline{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:10px;background:#fcfaf2}
+.axisline .head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.axisline .head b{color:var(--brand)}
+.axisline .score{font-family:var(--fd);font-size:1.3rem;color:var(--gold);white-space:nowrap}
+.axisline p{margin:6px 0 0;font-size:.86rem}
+.bar{height:6px;border-radius:4px;background:#ece6d2;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--brand2),var(--gold))}
+.lists2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:560px){.lists2{grid-template-columns:1fr}}
+.lists2 ul{margin:6px 0 0;padding-left:18px;font-size:.84rem}
+.flagsbox{border:1px solid var(--bad);background:#fbf0ee;border-radius:10px;padding:10px 14px;margin-top:12px;font-size:.84rem;color:var(--bad)}
+.apptext dt{font-weight:700;color:var(--brand);margin-top:12px;font-size:.86rem}
+.apptext dd{margin:2px 0 0;font-size:.85rem}
+.apptext dd ul{margin:2px 0 0;padding-left:18px}
+.muted{color:var(--muted);font-size:.82rem}
+.chkline{font-size:.85rem;margin:2px 0}
+.chkline .y{color:var(--ok);font-weight:700}
+.chkline .n{color:var(--bad);font-weight:700}
+</style>
+
+</div>
+
+<script>
+"use strict";
+const ENDPOINT="https://script.google.com/macros/s/AKfycbwQhWhzIChfXnp06kza_v4qznzIwFCQG6SbyFcodsRgtgPDHxUNp-kXf8253AyqunAHBA/exec";
+const CHECKS=[
+  {k:"c1",label:"I am a citizen of Saudi Arabia"},
+  {k:"c2",label:"I have been resident in Saudi Arabia for at least five of the last ten years"},
+  {k:"c3",label:"I meet the Rhodes age criterion (18 to 23 on 1 October of the year of entry, or the extended route for later graduates)"},
+  {k:"c4",label:"My cumulative GPA is at least 4.65 out of 5 (or 3.72 out of 4)"},
+  {k:"c5",label:"I will have completed my bachelor's degree before taking up the scholarship"},
+  {k:"c6",label:"I have an IELTS or TOEFL score, or I am ready to take the test soon"},
+  {k:"c9",label:"My current degree program at KAU is taught in English: my lectures, textbooks and exams are all in English"},
+  {k:"c7",label:"I can commit to the Initiative's preparation sessions and deadlines"},
+  {k:"c8",label:"I can identify referees who know my academic and extracurricular work well"}
+];
+const EV={k:"url",ph:"Evidence link (https://...)",url:true,w:2};
+const LISTS={
+  pubs:{title:"Publications and research papers",cols:4,fields:[
+    {k:"title",ph:"Paper title",w:2},{k:"venue",ph:"Journal or conference"},{k:"year",ph:"Year",year:true},{k:"role",ph:"Your contribution (e.g. first author, data analysis)",w:2},EV]},
+  awards:{title:"Academic awards and honors",cols:4,fields:[
+    {k:"name",ph:"Award name",w:2},{k:"body",ph:"Awarding body"},{k:"year",ph:"Year",year:true},
+    {k:"level",ph:"Level",sel:["University","National","International"]},EV]},
+  research:{title:"Research projects",cols:4,fields:[
+    {k:"name",ph:"Project name",w:2},{k:"org",ph:"Supervisor or organization"},{k:"duration",ph:"Duration (e.g. 8 months)"},{k:"role",ph:"Your role and outcome",w:2},EV]},
+  clubs:{title:"Leadership in student clubs and organizations",cols:4,fields:[
+    {k:"org",ph:"Club or organization",w:2},{k:"position",ph:"Your position"},{k:"duration",ph:"Duration"},{k:"achievement",ph:"Key achievement during your term",w:2},EV]},
+  skills:{title:"Additional skills",cols:3,fields:[
+    {k:"skill",ph:"Skill (e.g. French, Python, piano, swimming)"},
+    {k:"category",ph:"Category",sel:["Language","Technology","Arts","Sports","Other"]},
+    {k:"level",ph:"Level or certification (e.g. IELTS 7.5, national team)"},EV]},
+  comps:{title:"Non-academic competitions and recognitions",cols:4,fields:[
+    {k:"name",ph:"Competition name",w:2},{k:"organizer",ph:"Organizer"},{k:"year",ph:"Year",year:true},{k:"result",ph:"Result or rank"},EV]},
+  volunteer:{title:"Volunteer work",cols:4,fields:[
+    {k:"org",ph:"Organization",w:2},{k:"role",ph:"Your role"},{k:"hours",ph:"Hours",num:true},{k:"period",ph:"Period (e.g. 2024 to 2026)"},EV]},
+  initiatives:{title:"Community and humanitarian initiatives",cols:4,fields:[
+    {k:"name",ph:"Initiative name",w:2},{k:"role",ph:"Your role"},{k:"beneficiaries",ph:"Beneficiary group"},{k:"impact",ph:"Impact achieved",w:2},EV]},
+  longterm:{title:"Long-term engagement with organizations",cols:3,fields:[
+    {k:"org",ph:"Organization",w:2},{k:"duration",ph:"Duration (e.g. 3 years)"},
+    {k:"status",ph:"Status",sel:["Ongoing","Concluded"]},EV]},
+  leadprojects:{title:"Leadership initiatives and projects",cols:4,fields:[
+    {k:"name",ph:"Project name",w:2},{k:"role",ph:"Your role"},{k:"team",ph:"Team size",num:true},{k:"outcome",ph:"Outcome",w:2},EV]},
+  roles:{title:"Roles of responsibility",cols:3,fields:[
+    {k:"role",ph:"Role or position",w:2},{k:"org",ph:"Organization"},{k:"duration",ph:"Duration"},EV]},
+  impact:{title:"Measurable impact",cols:3,fields:[
+    {k:"what",ph:"What you did",w:2},{k:"metric",ph:"Measured result (numbers)",w:2},
+    {k:"sustained",ph:"Sustained?",sel:["Still running","Handed over and continuing","Ended"]},EV]}
+};
+const GOODURL=/^https:\/\/[^\s]+\.[^\s]+/;
+
+const $=id=>document.getElementById(id);
+const val=id=>$(id).value.trim();
+function collegeOther(){
+  $("fCollegeOther").hidden=$("fCollege").value!=="Other";
+}
+function backToForm(){$("doneCard").hidden=true;$("appForm").style.display="";window.scrollTo({top:0});}
+/* Checklist */
+(function(){
+  const box=$("checksBox");
+  CHECKS.forEach(c=>{
+    const l=document.createElement("label");
+    const i=document.createElement("input");i.type="checkbox";i.id="chk_"+c.k;
+    const s=document.createElement("span");s.textContent=c.label;
+    l.appendChild(i);l.appendChild(s);box.appendChild(l);
+  });
+})();
+
+/* Itemized entry rows */
+function addRow(key,data){
+  const spec=LISTS[key];const box=$("list-"+key);
+  const row=document.createElement("div");row.className="entry";row.style.setProperty("--cols",spec.cols);
+  spec.fields.forEach(f=>{
+    let el;
+    if(f.sel){
+      el=document.createElement("select");
+      const o0=document.createElement("option");o0.value="";o0.textContent=f.ph;el.appendChild(o0);
+      f.sel.forEach(op=>{const o=document.createElement("option");o.value=op;o.textContent=op;el.appendChild(o);});
+    }else{
+      el=document.createElement("input");el.placeholder=f.ph;el.maxLength=f.url?400:(f.year?4:200);
+      if(f.year||f.num)el.inputMode="numeric";
+      if(f.url){el.type="url";el.inputMode="url";}
+    }
+    el.dataset.k=f.k;el.setAttribute("aria-label",f.ph);
+    if(f.w===2)el.classList.add("w2");
+    if(data&&data[f.k]!=null)el.value=data[f.k];
+    row.appendChild(el);
+  });
+  const rm=document.createElement("button");rm.type="button";rm.className="rm";rm.textContent="×";
+  rm.setAttribute("aria-label","Remove entry");rm.onclick=()=>row.remove();
+  row.appendChild(rm);
+  box.appendChild(row);
+}
+function toggleComp(key){
+  const on=$("has-"+key).checked;
+  $("comp-"+key).hidden=!on;
+  if(on&&!$("list-"+key).querySelector(".entry"))addRow(key);
+}
+function collectList(key){
+  const out=[];
+  $("list-"+key).querySelectorAll(".entry").forEach(row=>{
+    const e={};let any=false;
+    row.querySelectorAll("[data-k]").forEach(el=>{const v=el.value.trim();e[el.dataset.k]=v;if(v)any=true;});
+    if(any)out.push(e);
+  });
+  return out;
+}
+
+function serializeList(key,entries){
+  return entries.map(e=>LISTS[key].fields.map(f=>{
+    const v=(e[f.k]||"").trim();
+    return v?f.ph.split("(")[0].trim()+": "+v:"";
+  }).filter(Boolean).join(" | ")).join("\n");
+}
+$("appForm").addEventListener("submit",async ev=>{
+  ev.preventDefault();
+  const err=$("formErr");err.hidden=true;
+  const need=[["fName","Full name"],["fUniId","University ID"],["fCollege","College"],["fMajor","Major"],["fLevel","Year of study"],["fEmail","University email"],["fPhone","Mobile number"],["fGpa","Cumulative GPA"]];
+  for(const[id,label]of need){if(!val(id)){err.textContent="Required field: "+label;err.hidden=false;$(id).focus();return;}}
+  const gradEl=document.querySelector('input[name="gradStage"]:checked');
+  if(!gradEl){err.textContent="Required field: Graduation stage";err.hidden=false;return;}
+  if(!val("fGradYear")){err.textContent="Required field: Expected graduation year";err.hidden=false;$("fGradYear").focus();return;}
+  let college=val("fCollege");
+  if(college==="Other"){
+    college=val("fCollegeOther");
+    if(!college){err.textContent="Please type your college name.";err.hidden=false;$("fCollegeOther").focus();return;}
+  }
+  const gpa=parseFloat(val("fGpa"));const scale=parseFloat($("fGpaScale").value);
+  if(!(gpa>=0&&gpa<=scale)){err.textContent="The GPA is not valid for the selected scale.";err.hidden=false;$("fGpa").focus();return;}
+  if(gpa/scale<0.9299){err.textContent="The minimum cumulative GPA for this program is 4.65 out of 5 (equivalent to 3.72 out of 4).";err.hidden=false;$("fGpa").focus();return;}
+  if(!val("fEngTest")){err.textContent="Required field: English proficiency test";err.hidden=false;$("fEngTest").focus();return;}
+  if(val("fEngTest")!=="Not taken yet"){
+    if(!val("fEngScore")){err.textContent="Please enter your "+val("fEngTest")+" overall score.";err.hidden=false;$("fEngScore").focus();return;}
+    if(!GOODURL.test(val("fEngLink"))){err.textContent="Please add a valid https link to your "+val("fEngTest")+" certificate or score report.";err.hidden=false;$("fEngLink").focus();return;}
+    if(!$("fEngValid").checked){err.textContent="Please confirm that your English test score is still valid (within two years).";err.hidden=false;return;}
+  }
+  const em=val("fEmail").toLowerCase();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)||!em.endsWith("kau.edu.sa")){err.textContent="University email must be your official KAU email (e.g. s2210456@stu.kau.edu.sa).";err.hidden=false;$("fEmail").focus();return;}
+  const em2=val("fEmail2");
+  if(em2&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em2)){err.textContent="The personal email is not a valid email address.";err.hidden=false;$("fEmail2").focus();return;}
+  const payload={};
+  for(const key of Object.keys(LISTS)){
+    const spec=LISTS[key];
+    if(!$("has-"+key).checked){payload[key]="";continue;}
+    const entries=collectList(key).slice(0,15);
+    if(!entries.length){err.textContent="You ticked \""+spec.title+"\" but added no entry. Add one or untick it.";err.hidden=false;return;}
+    for(const e of entries){
+      if(!GOODURL.test(e.url||"")){err.textContent="Every entry under \""+spec.title+"\" needs a valid evidence link starting with https://";err.hidden=false;return;}
+    }
+    payload[key]=serializeList(key,entries);
+  }
+  if(!$("fConsent").checked||!$("fConsent2").checked){err.textContent="Please confirm both declarations before submitting, including that every evidence link opens without sign-in.";err.hidden=false;return;}
+  const checked=CHECKS.filter(c=>$("chk_"+c.k).checked);
+  payload.reqMet=checked.length+"/"+CHECKS.length;
+  payload.reqDetail=CHECKS.map(c=>($("chk_"+c.k).checked?"YES":"NO")+" | "+c.label).join("\n");
+  const ref="R-"+Math.random().toString(36).slice(2,8).toUpperCase();
+  Object.assign(payload,{
+    name:val("fName"),uniId:val("fUniId"),college:college,major:val("fMajor"),level:val("fLevel"),
+    gradStage:gradEl.value,gradYear:val("fGradYear"),email:em,email2:em2,phone:val("fPhone"),
+    gpa:gpa,gpaScale:scale,engTest:val("fEngTest"),engScore:val("fEngScore"),engLink:val("fEngLink"),engValid:(val("fEngTest")!=="Not taken yet"&&$("fEngValid").checked)?"Yes":"",hours:val("fHours"),ref:ref
+  });
+  const btn=$("submitBtn");btn.disabled=true;btn.textContent="Submitting...";
+  try{
+    await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    $("appForm").style.display="none";
+    $("refCode").textContent=ref;
+    $("doneCard").hidden=false;
+    window.scrollTo({top:0});
+  }catch(e){
+    err.textContent="Submission failed. Check your internet connection and try again.";
+    err.hidden=false;
+  }
+  btn.disabled=false;btn.textContent="Submit application";
+});
+</script>
+</body>
+</html>

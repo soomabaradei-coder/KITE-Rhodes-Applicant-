@@ -17,7 +17,8 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:15.5px;line-height:1.65}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--fb);font-size:1rem;line-height:1.65}
 h1,h2,h3{font-family:var(--fd);text-wrap:balance;color:var(--brand);margin:0 0 .4em}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -64,7 +65,7 @@ header.hero{text-align:center;padding:34px 16px 22px;border-bottom:3px double va
       <h2 style="font-size:1.3rem;margin:0 0 4px">Questions before you apply?</h2>
       <p style="margin:0;color:var(--muted);font-size:.9rem">Ask the KITE Assistant about the program, the requirements, or how to fill this form.</p>
     </div>
-    <a href="https://soomabaradei-coder.github.io/Smart_Kite/assistant.html" target="_blank" rel="noopener" class="btn" style="text-decoration:none;display:inline-block">Open the KITE Assistant</a>
+    <button type="button" class="btn" onclick="toggleAssist(true)">Open the KITE Assistant</button>
   </section>
 
 <style>
@@ -626,6 +627,29 @@ $("appForm").addEventListener("submit",async ev=>{
   }
   btn.disabled=false;btn.textContent="Submit application";
 });
+</script>
+<style>
+#assistFab{position:fixed;bottom:22px;right:22px;z-index:60;display:flex;align-items:center;gap:9px;background:var(--brand);color:#fdfbf3;border:none;border-radius:999px;padding:12px 20px;font-family:var(--fb);font-size:.95rem;font-weight:600;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.28)}
+#assistFab:hover{filter:brightness(1.12)}
+#assistPanel{position:fixed;top:0;right:0;height:100%;width:min(430px,100vw);z-index:70;background:#fff;border-left:1px solid var(--line);box-shadow:-10px 0 34px rgba(0,0,0,.25);display:flex;flex-direction:column;transform:translateX(105%);transition:transform .25s ease}
+#assistPanel.open{transform:none}
+#assistPanel header{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--brand);color:#fdfbf3;padding:10px 16px}
+#assistPanel header b{font-family:var(--fb);font-size:1rem}
+#assistPanel header button{background:transparent;border:none;color:#fdfbf3;font-size:1.5rem;cursor:pointer;line-height:1;padding:2px 6px}
+#assistPanel iframe{flex:1;border:none;width:100%}
+</style>
+<button id="assistFab" type="button" onclick="toggleAssist()" aria-label="Open the KITE Assistant">&#128172; KITE Assistant</button>
+<div id="assistPanel" role="dialog" aria-label="KITE Assistant">
+  <header><b>KITE Assistant</b><button type="button" onclick="toggleAssist(false)" aria-label="Close">&times;</button></header>
+  <iframe id="assistFrame" title="KITE Assistant"></iframe>
+</div>
+<script>
+function toggleAssist(force){
+  var p=document.getElementById("assistPanel"),f=document.getElementById("assistFrame");
+  var open=(force===undefined)?!p.classList.contains("open"):force;
+  if(open&&!f.src)f.src="https://soomabaradei-coder.github.io/Smart_Kite/assistant.html";
+  p.classList.toggle("open",open);
+}
 </script>
 </body>
 </html>

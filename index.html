@@ -140,6 +140,8 @@ input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;bor
         <input id="fNid" inputmode="numeric" maxlength="10" placeholder="XXXXXXXXXX">
       </div>
       <div class="checks" id="eligBox"></div>
+      <p class="hint" style="margin:14px 0 6px;font-weight:600;color:var(--brand)">English readiness: confirm at least one of the following.</p>
+      <div class="checks" id="eligEnBox"></div>
       <div class="notice err" id="eligErr" hidden style="margin-top:14px">You have not confirmed all five conditions. If one of them truly does not apply to you, you are not eligible for this Rhodes cycle. You can still prepare for a future cycle: review the conditions, or ask the KITE Assistant for guidance.</div>
       <button type="button" class="btn" id="eligBtn" style="margin-top:14px" onclick="checkElig()">Continue to the application</button>
     </section>
@@ -437,9 +439,11 @@ const ELIG=[
   "I meet the Rhodes age criterion (18 to 23 on 1 October of the year of entry, or the extended route for later graduates)",
   "My cumulative GPA is at least 4.65 out of 5 (or 3.72 out of 4)",
   "I will have completed my bachelor's degree before taking up the scholarship",
-  "I have an IELTS or TOEFL score, or I am ready to take the test soon",
-  "My current degree program at KAU is taught in English: my lectures, textbooks and exams are all in English",
   "I can commit to the Initiative's preparation sessions and deadlines"
+];
+const ELIG_EN=[
+  "I have an IELTS or TOEFL score, or I am ready to take the test soon",
+  "My current degree program at KAU is taught in English: my lectures, textbooks and exams are all in English"
 ];
 const EV={k:"url",ph:"Evidence link (https://...)",url:true,w:2};
 const LISTS={
@@ -490,18 +494,28 @@ function backToForm(){$("doneCard").hidden=true;$("appForm").style.display="";wi
     const sp=document.createElement("span");sp.textContent=t;
     l.appendChild(c);l.appendChild(sp);box.appendChild(l);
   });
+  const box2=document.getElementById("eligEnBox");
+  ELIG_EN.forEach((t,i)=>{
+    const l=document.createElement("label");
+    const c=document.createElement("input");c.type="checkbox";c.id="eligen_"+i;
+    const sp=document.createElement("span");sp.textContent=t;
+    l.appendChild(c);l.appendChild(sp);box2.appendChild(l);
+  });
 })();
-let gateNationalId="";
+let gateNationalId="",gateEnglish="";
 function checkElig(){
   const err=document.getElementById("eligErr");
   const nid=document.getElementById("fNid").value.trim();
   if(!/^[0-9]{10}$/.test(nid)){err.textContent="Enter your 10-digit National ID.";err.hidden=false;document.getElementById("fNid").focus();return;}
   if(nid[0]==="2"){err.textContent="The Rhodes Scholarship for Saudi Arabia is open to Saudi citizens only. An ID starting with 2 is a residency ID, so you are not eligible for this cycle. You are still welcome to ask the KITE Assistant about other opportunities.";err.hidden=false;return;}
   if(nid[0]!=="1"){err.textContent="This does not look like a valid Saudi National ID.";err.hidden=false;document.getElementById("fNid").focus();return;}
+  const okEn=ELIG_EN.some((t,i)=>document.getElementById("eligen_"+i).checked);
+  if(!okEn){err.textContent="Confirm at least one of the English readiness conditions: an IELTS or TOEFL score (or readiness to take the test soon), or a degree program taught in English.";err.hidden=false;return;}
   const ok=ELIG.every((t,i)=>document.getElementById("elig_"+i).checked);
   if(!ok){err.textContent="You have not confirmed all the conditions. If one of them truly does not apply to you, you are not eligible for this Rhodes cycle. You can still prepare for a future cycle: review the conditions, or ask the KITE Assistant for guidance.";err.hidden=false;return;}
   err.hidden=true;
   gateNationalId=nid;
+  gateEnglish=ELIG_EN.map((t,i)=>(document.getElementById("eligen_"+i).checked?"YES":"NO")+" | "+t).join("\n");
   const card=document.getElementById("eligCard");
   card.innerHTML='<h2 style="color:var(--ok)">Eligibility confirmed</h2><p class="hint">All five Rhodes conditions are met. Complete your application below.</p>';
   const f=document.getElementById("appForm");
@@ -599,9 +613,9 @@ $("appForm").addEventListener("submit",async ev=>{
     payload[k+"self"]=[...document.querySelectorAll("#sa-"+k+" input:checked")].map(i=>i.parentElement.textContent.trim()).join("; ");
   }
   if(!$("fConsent").checked||!$("fConsent2").checked){err.textContent="Please confirm both declarations before submitting, including that every evidence link opens without sign-in.";err.hidden=false;return;}
-  payload.reqMet=(ELIG.length+1)+"/"+(ELIG.length+1);
+  payload.reqMet=(ELIG.length+2)+"/"+(ELIG.length+2);
   payload.nationalId=gateNationalId;
-  payload.reqDetail="YES | [Eligibility gate] Saudi citizenship verified by National ID\n"+ELIG.map(t=>"YES | "+t).join("\n");
+  payload.reqDetail="YES | [Eligibility gate] Saudi citizenship verified by National ID\n"+ELIG.map(t=>"YES | "+t).join("\n")+"\n[English readiness: at least one required]\n"+gateEnglish;
   const ref="R-"+Math.random().toString(36).slice(2,8).toUpperCase();
   Object.assign(payload,{
     name:val("fName"),uniId:val("fUniId"),college:college,major:val("fMajor"),level:val("fLevel"),

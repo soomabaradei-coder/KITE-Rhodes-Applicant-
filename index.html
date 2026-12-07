@@ -132,7 +132,15 @@ input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;bor
   <section id="viewForm">
     <div class="notice">Evidence is provided as public links only; there are no document uploads. Before submitting, open every link in a private browser window to make sure it is viewable without signing in. The committee can only credit what it can open.</div>
 
-    <form id="appForm" novalidate>
+    <section class="card" id="eligCard">
+      <h2>Step 1: Rhodes Eligibility Check</h2>
+      <p class="hint" style="margin:0 0 12px">All five conditions below are required by the Rhodes Scholarship for Saudi Arabia. Confirm each one that applies to you; the application opens only when you meet them all.</p>
+      <div class="checks" id="eligBox"></div>
+      <div class="notice err" id="eligErr" hidden style="margin-top:14px">You have not confirmed all five conditions. If one of them truly does not apply to you, you are not eligible for this Rhodes cycle. You can still prepare for a future cycle: review the conditions, or ask the KITE Assistant for guidance.</div>
+      <button type="button" class="btn" id="eligBtn" style="margin-top:14px" onclick="checkElig()">Continue to the application</button>
+    </section>
+
+    <form id="appForm" novalidate hidden>
       <div class="card">
         <h2>Basic Information</h2>
         <div class="grid2">
@@ -232,8 +240,8 @@ input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;bor
       </div>
 
       <div class="card">
-        <h2>Key Requirements Checklist</h2>
-        <p class="hint" style="margin:0 0 12px">Tick everything that applies to you today. This checklist reflects the official Rhodes eligibility for Saudi Arabia and the Initiative's expectations. You may still register with unticked items, and the committee will see your status.</p>
+        <h2>Program Readiness Checklist</h2>
+        <p class="hint" style="margin:0 0 12px">Tick everything that applies to you today. You may still register with unticked items, and the committee will see your status.</p>
         <div class="checks" id="checksBox"></div>
       </div>
 
@@ -426,12 +434,14 @@ tbody tr.sel{background:#f1ecdb}
 <script>
 "use strict";
 const ENDPOINT="https://script.google.com/macros/s/AKfycbwQhWhzIChfXnp06kza_v4qznzIwFCQG6SbyFcodsRgtgPDHxUNp-kXf8253AyqunAHBA/exec";
+const ELIG=[
+  "I am a citizen of Saudi Arabia",
+  "I have been resident in Saudi Arabia for at least five of the last ten years",
+  "I meet the Rhodes age criterion (18 to 23 on 1 October of the year of entry, or the extended route for later graduates)",
+  "My cumulative GPA is at least 4.65 out of 5 (or 3.72 out of 4)",
+  "I will have completed my bachelor's degree before taking up the scholarship"
+];
 const CHECKS=[
-  {k:"c1",label:"I am a citizen of Saudi Arabia"},
-  {k:"c2",label:"I have been resident in Saudi Arabia for at least five of the last ten years"},
-  {k:"c3",label:"I meet the Rhodes age criterion (18 to 23 on 1 October of the year of entry, or the extended route for later graduates)"},
-  {k:"c4",label:"My cumulative GPA is at least 4.65 out of 5 (or 3.72 out of 4)"},
-  {k:"c5",label:"I will have completed my bachelor's degree before taking up the scholarship"},
   {k:"c6",label:"I have an IELTS or TOEFL score, or I am ready to take the test soon"},
   {k:"c9",label:"My current degree program at KAU is taught in English: my lectures, textbooks and exams are all in English"},
   {k:"c7",label:"I can commit to the Initiative's preparation sessions and deadlines"},
@@ -477,6 +487,27 @@ function collegeOther(){
   $("fCollegeOther").hidden=$("fCollege").value!=="Other";
 }
 function backToForm(){$("doneCard").hidden=true;$("appForm").style.display="";window.scrollTo({top:0});}
+/* Eligibility gate */
+(function(){
+  const box=document.getElementById("eligBox");
+  ELIG.forEach((t,i)=>{
+    const l=document.createElement("label");
+    const c=document.createElement("input");c.type="checkbox";c.id="elig_"+i;
+    const sp=document.createElement("span");sp.textContent=t;
+    l.appendChild(c);l.appendChild(sp);box.appendChild(l);
+  });
+})();
+function checkElig(){
+  const ok=ELIG.every((t,i)=>document.getElementById("elig_"+i).checked);
+  const err=document.getElementById("eligErr");
+  if(!ok){err.hidden=false;return;}
+  err.hidden=true;
+  const card=document.getElementById("eligCard");
+  card.innerHTML='<h2 style="color:var(--ok)">Eligibility confirmed</h2><p class="hint">All five Rhodes conditions are met. Complete your application below.</p>';
+  const f=document.getElementById("appForm");
+  f.hidden=false;
+  f.scrollIntoView({behavior:"smooth"});
+}
 /* Checklist */
 (function(){
   const box=$("checksBox");
@@ -580,8 +611,8 @@ $("appForm").addEventListener("submit",async ev=>{
   }
   if(!$("fConsent").checked||!$("fConsent2").checked){err.textContent="Please confirm both declarations before submitting, including that every evidence link opens without sign-in.";err.hidden=false;return;}
   const checked=CHECKS.filter(c=>$("chk_"+c.k).checked);
-  payload.reqMet=checked.length+"/"+CHECKS.length;
-  payload.reqDetail=CHECKS.map(c=>($("chk_"+c.k).checked?"YES":"NO")+" | "+c.label).join("\n");
+  payload.reqMet=(ELIG.length+checked.length)+"/"+(ELIG.length+CHECKS.length);
+  payload.reqDetail="YES | [Eligibility gate] All five Rhodes conditions confirmed before the form opened\n"+CHECKS.map(c=>($("chk_"+c.k).checked?"YES":"NO")+" | "+c.label).join("\n");
   const ref="R-"+Math.random().toString(36).slice(2,8).toUpperCase();
   Object.assign(payload,{
     name:val("fName"),uniId:val("fUniId"),college:college,major:val("fMajor"),level:val("fLevel"),

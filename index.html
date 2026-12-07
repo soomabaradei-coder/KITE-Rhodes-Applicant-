@@ -255,6 +255,16 @@ input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;bor
           <p class="listhint">One entry per project. Evidence link: official project page, certificate, or supervisor confirmation.<br><em>Example: Smart irrigation study | Dr. A. Alharbi, FCIT | 6 months | Built the data pipeline | https://...</em></p>
           <div class="entries" id="list-research"></div><button type="button" class="addbtn" onclick="addRow('research')">+ Add project</button>
         </div>
+        <h3 class="listhead" style="margin-top:20px">Self-assessment</h3>
+        <p class="listhint">Select all that apply. The committee reads these together with your evidence.</p>
+        <div class="checks" id="sa-a1">
+          <label><input type="checkbox"><span>Demonstrated sustained academic rigor and clear academic progression</span></label>
+          <label><input type="checkbox"><span>Completed professional certifications or accredited training relevant to my field</span></label>
+        </div>
+        <div class="field" style="margin-top:12px"><label for="txt-a1">In your own words (optional, max 150 words)</label>
+          <span class="hint">Describe your strongest achievement in this axis.</span>
+          <textarea id="txt-a1" maxlength="1500" style="min-height:96px;resize:vertical"></textarea>
+        </div>
       </div>
 
       <div class="card">
@@ -274,6 +284,16 @@ input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;bor
         <div class="comp" id="comp-comps" hidden>
           <p class="listhint">Evidence link: result page or certificate.<br><em>Example: National Hackathon | SDAIA | 2025 | 2nd place | https://...</em></p>
           <div class="entries" id="list-comps"></div><button type="button" class="addbtn" onclick="addRow('comps')">+ Add competition</button>
+        </div>
+        <h3 class="listhead" style="margin-top:20px">Self-assessment</h3>
+        <p class="listhint">Select all that apply. The committee reads these together with your evidence.</p>
+        <div class="checks" id="sa-a2">
+          <label><input type="checkbox"><span>Maintained consistent extracurricular involvement alongside my studies</span></label>
+          <label><input type="checkbox"><span>Showcased versatility across more than one domain (languages, technology, arts, sports)</span></label>
+        </div>
+        <div class="field" style="margin-top:12px"><label for="txt-a2">In your own words (optional, max 150 words)</label>
+          <span class="hint">Describe your strongest achievement in this axis.</span>
+          <textarea id="txt-a2" maxlength="1500" style="min-height:96px;resize:vertical"></textarea>
         </div>
       </div>
 
@@ -297,6 +317,16 @@ input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;bor
           <p class="listhint">Evidence link: membership record or a letter confirming the engagement.<br><em>Example: Hayat Charity | 3 years | Ongoing | https://...</em></p>
           <div class="entries" id="list-longterm"></div><button type="button" class="addbtn" onclick="addRow('longterm')">+ Add engagement</button>
         </div>
+        <h3 class="listhead" style="margin-top:20px">Self-assessment</h3>
+        <p class="listhint">Select all that apply. The committee reads these together with your evidence.</p>
+        <div class="checks" id="sa-a3">
+          <label><input type="checkbox"><span>Demonstrated ethical conduct, responsibility and integrity in academic and community settings</span></label>
+          <label><input type="checkbox"><span>Contributed to humanitarian, social or charitable causes beyond required duties</span></label>
+        </div>
+        <div class="field" style="margin-top:12px"><label for="txt-a3">In your own words (optional, max 150 words)</label>
+          <span class="hint">Describe your strongest achievement in this axis.</span>
+          <textarea id="txt-a3" maxlength="1500" style="min-height:96px;resize:vertical"></textarea>
+        </div>
       </div>
 
       <div class="card">
@@ -316,6 +346,16 @@ input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;bor
         <div class="comp" id="comp-impact" hidden>
           <p class="listhint">One entry per outcome, with numbers. Evidence link: report, news item, or dashboard showing the result.<br><em>Example: Tutoring platform I led | 500 students, 92% satisfaction | Still running | https://...</em></p>
           <div class="entries" id="list-impact"></div><button type="button" class="addbtn" onclick="addRow('impact')">+ Add impact</button>
+        </div>
+        <h3 class="listhead" style="margin-top:20px">Self-assessment</h3>
+        <p class="listhint">Select all that apply. The committee reads these together with your evidence.</p>
+        <div class="checks" id="sa-a4">
+          <label><input type="checkbox"><span>Influenced, motivated or inspired others toward shared goals</span></label>
+          <label><input type="checkbox"><span>Managed responsibilities involving people, resources or decision-making</span></label>
+        </div>
+        <div class="field" style="margin-top:12px"><label for="txt-a4">In your own words (optional, max 150 words)</label>
+          <span class="hint">Describe your strongest achievement in this axis.</span>
+          <textarea id="txt-a4" maxlength="1500" style="min-height:96px;resize:vertical"></textarea>
         </div>
       </div>
 
@@ -530,6 +570,13 @@ $("appForm").addEventListener("submit",async ev=>{
       if(!GOODURL.test(e.url||"")){err.textContent="Every entry under \""+spec.title+"\" needs a valid evidence link starting with https://";err.hidden=false;return;}
     }
     payload[key]=serializeList(key,entries);
+  }
+  const AXNAMES={a1:"Academic Excellence",a2:"Energy and Talents",a3:"Service and Moral Character",a4:"Leadership and Impact"};
+  for(const k of ["a1","a2","a3","a4"]){
+    const txt=val("txt-"+k);
+    if(txt.split(/\s+/).filter(Boolean).length>150){err.textContent="The \"In your own words\" text for "+AXNAMES[k]+" exceeds 150 words. Please shorten it.";err.hidden=false;$("txt-"+k).focus();return;}
+    payload[k+"text"]=txt;
+    payload[k+"self"]=[...document.querySelectorAll("#sa-"+k+" input:checked")].map(i=>i.parentElement.textContent.trim()).join("; ");
   }
   if(!$("fConsent").checked||!$("fConsent2").checked){err.textContent="Please confirm both declarations before submitting, including that every evidence link opens without sign-in.";err.hidden=false;return;}
   const checked=CHECKS.filter(c=>$("chk_"+c.k).checked);

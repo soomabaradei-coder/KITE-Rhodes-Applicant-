@@ -135,10 +135,6 @@ input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;bor
     <section class="card" id="eligCard">
       <h2>Step 1: Rhodes Eligibility Check</h2>
       <p class="hint" style="margin:0 0 12px">Confirm each condition below. The application opens only when you meet them all.</p>
-      <div class="field" style="max-width:360px"><label class="req" for="fNid">Saudi National ID</label>
-        <span class="hint">Your 10-digit National ID. Saudi citizenship is a Rhodes requirement.</span>
-        <input id="fNid" inputmode="numeric" maxlength="10" placeholder="XXXXXXXXXX">
-      </div>
       <div class="checks" id="eligBox"></div>
       <p class="hint" style="margin:14px 0 6px;font-weight:600;color:var(--brand)">English readiness: confirm at least one of the following.</p>
       <div class="checks" id="eligEnBox"></div>
@@ -435,6 +431,7 @@ tbody tr.sel{background:#f1ecdb}
 "use strict";
 const ENDPOINT="https://script.google.com/macros/s/AKfycbwQhWhzIChfXnp06kza_v4qznzIwFCQG6SbyFcodsRgtgPDHxUNp-kXf8253AyqunAHBA/exec";
 const ELIG=[
+  "I am a citizen of Saudi Arabia",
   "I have been resident in Saudi Arabia for at least five of the last ten years",
   "I meet the Rhodes age criterion (18 to 23 on 1 October of the year of entry, or the extended route for later graduates)",
   "My cumulative GPA is at least 4.65 out of 5 (or 3.72 out of 4)",
@@ -502,19 +499,14 @@ function backToForm(){$("doneCard").hidden=true;$("appForm").style.display="";wi
     l.appendChild(c);l.appendChild(sp);box2.appendChild(l);
   });
 })();
-let gateNationalId="",gateEnglish="";
+let gateEnglish="";
 function checkElig(){
   const err=document.getElementById("eligErr");
-  const nid=document.getElementById("fNid").value.trim();
-  if(!/^[0-9]{10}$/.test(nid)){err.textContent="Enter your 10-digit National ID.";err.hidden=false;document.getElementById("fNid").focus();return;}
-  if(nid[0]==="2"){err.textContent="The Rhodes Scholarship for Saudi Arabia is open to Saudi citizens only. An ID starting with 2 is a residency ID, so you are not eligible for this cycle. You are still welcome to ask the KITE Assistant about other opportunities.";err.hidden=false;return;}
-  if(nid[0]!=="1"){err.textContent="This does not look like a valid Saudi National ID.";err.hidden=false;document.getElementById("fNid").focus();return;}
   const okEn=ELIG_EN.some((t,i)=>document.getElementById("eligen_"+i).checked);
   if(!okEn){err.textContent="Confirm at least one of the English readiness conditions: an IELTS or TOEFL score (or readiness to take the test soon), or a degree program taught in English.";err.hidden=false;return;}
   const ok=ELIG.every((t,i)=>document.getElementById("elig_"+i).checked);
   if(!ok){err.textContent="You have not confirmed all the conditions. If one of them truly does not apply to you, you are not eligible for this Rhodes cycle. You can still prepare for a future cycle: review the conditions, or ask the KITE Assistant for guidance.";err.hidden=false;return;}
   err.hidden=true;
-  gateNationalId=nid;
   gateEnglish=ELIG_EN.map((t,i)=>(document.getElementById("eligen_"+i).checked?"YES":"NO")+" | "+t).join("\n");
   const card=document.getElementById("eligCard");
   card.innerHTML='<h2 style="color:var(--ok)">Eligibility confirmed</h2><p class="hint">All five Rhodes conditions are met. Complete your application below.</p>';
@@ -613,9 +605,8 @@ $("appForm").addEventListener("submit",async ev=>{
     payload[k+"self"]=[...document.querySelectorAll("#sa-"+k+" input:checked")].map(i=>i.parentElement.textContent.trim()).join("; ");
   }
   if(!$("fConsent").checked||!$("fConsent2").checked){err.textContent="Please confirm both declarations before submitting, including that every evidence link opens without sign-in.";err.hidden=false;return;}
-  payload.reqMet=(ELIG.length+2)+"/"+(ELIG.length+2);
-  payload.nationalId=gateNationalId;
-  payload.reqDetail="YES | [Eligibility gate] Saudi citizenship verified by National ID\n"+ELIG.map(t=>"YES | "+t).join("\n")+"\n[English readiness: at least one required]\n"+gateEnglish;
+  payload.reqMet=(ELIG.length+1)+"/"+(ELIG.length+1);
+  payload.reqDetail="[Eligibility gate: all confirmed before the form opened]\n"+ELIG.map(t=>"YES | "+t).join("\n")+"\n[English readiness: at least one required]\n"+gateEnglish;
   const ref="R-"+Math.random().toString(36).slice(2,8).toUpperCase();
   Object.assign(payload,{
     name:val("fName"),uniId:val("fUniId"),college:college,major:val("fMajor"),level:val("fLevel"),

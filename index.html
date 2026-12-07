@@ -134,7 +134,7 @@ input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;bor
 
     <section class="card" id="eligCard">
       <h2>Step 1: Rhodes Eligibility Check</h2>
-      <p class="hint" style="margin:0 0 12px">All five conditions below are required by the Rhodes Scholarship for Saudi Arabia. Confirm each one that applies to you; the application opens only when you meet them all.</p>
+      <p class="hint" style="margin:0 0 12px">Confirm each condition below. The application opens only when you meet them all.</p>
       <div class="field" style="max-width:360px"><label class="req" for="fNid">Saudi National ID</label>
         <span class="hint">Your 10-digit National ID. Saudi citizenship is a Rhodes requirement.</span>
         <input id="fNid" inputmode="numeric" maxlength="10" placeholder="XXXXXXXXXX">
@@ -241,12 +241,6 @@ input,select,textarea{font-family:var(--fb);font-size:.9rem;padding:8px 11px;bor
         </div>
         <label class="consent" style="margin:6px 0 0"><input type="checkbox" id="fEngValid">
           <span>I confirm that my score is still valid (taken within the last two years).</span></label>
-      </div>
-
-      <div class="card">
-        <h2>Program Readiness Checklist</h2>
-        <p class="hint" style="margin:0 0 12px">Tick everything that applies to you today. You may still register with unticked items, and the committee will see your status.</p>
-        <div class="checks" id="checksBox"></div>
       </div>
 
       <div class="card">
@@ -442,13 +436,10 @@ const ELIG=[
   "I have been resident in Saudi Arabia for at least five of the last ten years",
   "I meet the Rhodes age criterion (18 to 23 on 1 October of the year of entry, or the extended route for later graduates)",
   "My cumulative GPA is at least 4.65 out of 5 (or 3.72 out of 4)",
-  "I will have completed my bachelor's degree before taking up the scholarship"
-];
-const CHECKS=[
-  {k:"c6",label:"I have an IELTS or TOEFL score, or I am ready to take the test soon"},
-  {k:"c9",label:"My current degree program at KAU is taught in English: my lectures, textbooks and exams are all in English"},
-  {k:"c7",label:"I can commit to the Initiative's preparation sessions and deadlines"},
-  {k:"c8",label:"I can identify referees who know my academic and extracurricular work well"}
+  "I will have completed my bachelor's degree before taking up the scholarship",
+  "I have an IELTS or TOEFL score, or I am ready to take the test soon",
+  "My current degree program at KAU is taught in English: my lectures, textbooks and exams are all in English",
+  "I can commit to the Initiative's preparation sessions and deadlines"
 ];
 const EV={k:"url",ph:"Evidence link (https://...)",url:true,w:2};
 const LISTS={
@@ -517,17 +508,6 @@ function checkElig(){
   f.hidden=false;
   f.scrollIntoView({behavior:"smooth"});
 }
-/* Checklist */
-(function(){
-  const box=$("checksBox");
-  CHECKS.forEach(c=>{
-    const l=document.createElement("label");
-    const i=document.createElement("input");i.type="checkbox";i.id="chk_"+c.k;
-    const s=document.createElement("span");s.textContent=c.label;
-    l.appendChild(i);l.appendChild(s);box.appendChild(l);
-  });
-})();
-
 /* Itemized entry rows */
 function addRow(key,data){
   const spec=LISTS[key];const box=$("list-"+key);
@@ -619,10 +599,9 @@ $("appForm").addEventListener("submit",async ev=>{
     payload[k+"self"]=[...document.querySelectorAll("#sa-"+k+" input:checked")].map(i=>i.parentElement.textContent.trim()).join("; ");
   }
   if(!$("fConsent").checked||!$("fConsent2").checked){err.textContent="Please confirm both declarations before submitting, including that every evidence link opens without sign-in.";err.hidden=false;return;}
-  const checked=CHECKS.filter(c=>$("chk_"+c.k).checked);
-  payload.reqMet=(ELIG.length+1+checked.length)+"/"+(ELIG.length+1+CHECKS.length);
+  payload.reqMet=(ELIG.length+1)+"/"+(ELIG.length+1);
   payload.nationalId=gateNationalId;
-  payload.reqDetail="YES | [Eligibility gate] Saudi citizenship verified by National ID (starts with 1) and the remaining Rhodes conditions confirmed before the form opened\n"+CHECKS.map(c=>($("chk_"+c.k).checked?"YES":"NO")+" | "+c.label).join("\n");
+  payload.reqDetail="YES | [Eligibility gate] Saudi citizenship verified by National ID\n"+ELIG.map(t=>"YES | "+t).join("\n");
   const ref="R-"+Math.random().toString(36).slice(2,8).toUpperCase();
   Object.assign(payload,{
     name:val("fName"),uniId:val("fUniId"),college:college,major:val("fMajor"),level:val("fLevel"),
